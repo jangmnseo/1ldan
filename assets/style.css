@@ -75,10 +75,29 @@ a.cta{text-decoration:none}.ln{background:none;color:inherit;border:1px solid}
 @media(max-width:700px){
 .nav ul{gap:16px}.ph,.two,.half,.sh,.nm,.bl,.od{grid-template-columns:1fr}
 .ph>.st1,.od>.st1{order:-1}.ph{gap:32px}.num{grid-template-columns:1fr 1fr}
-.map{grid-template-columns:1fr 116px 1fr}.map img{width:116px;align-self:center}
-.pt{margin-top:28px}.pt.l,.pt.r{padding:12px 0 24px}.pt.l{padding-right:12px}.pt.r{padding-left:12px}.pt b{font-size:16px;line-height:1.4}.pt p{font-size:14px;line-height:1.5}
-.pt::before{top:0;width:calc(100% + 10px)}.pt::after{top:-4px;width:10px;height:10px}.pt.l::before{right:-10px}.pt.l::after{right:-15px}.pt.r::before{left:-10px}.pt.r::after{left:-15px}
-.nx{flex-direction:column;text-align:center}
 .two{gap:40px}.sh{gap:36px;padding-top:32px}
 .sp div{grid-template-columns:1fr auto;gap:2px 12px}.sp b{grid-column:1/-1}.half{gap:64px}.nm{gap:56px}
 .bl>div{padding-block:72px 48px}.vl div{grid-template-columns:1fr;gap:8px}.pe .pic{aspect-ratio:4/5}.pe .half{gap:24px}}
+/* 휴대폰: 방문자 대부분이 보는 화면. 글자는 크게, 줄은 덜 끊기게, 버튼은 누르기 쉽게 */
+@media(max-width:700px){
+body{font-size:17px}p,li,dd{text-wrap:pretty}h1,h2,.ld{text-wrap:balance}
+.nav{height:68px;gap:12px}.nav ul{gap:2px;font-size:16px;margin-right:-8px}.nav li a{padding:0 8px}
+h2,.ld{font-size:clamp(28px,8vw,32px)}.xl{font-size:clamp(28px,8vw,32px)}
+.say{padding-block:104px}.say p{font-size:clamp(23px,6.6vw,27px)}.end p{font-size:clamp(32px,9vw,38px)}
+.cta{width:100%;justify-content:center;min-height:56px;font-size:17px}
+.sec,.two,.half{padding-block:80px}.ap{padding-top:0}
+.nm p,.two p{font-size:18px}.ph small,.nm small,.lw{font-size:16px}
+.vl p,.sp span,.num span{font-size:17px}.sp b{font-size:20px}.sp div{padding:18px 0}
+dl div{align-items:baseline}dt{flex:none}
+footer{font-size:15px;line-height:1.7;flex-direction:column;gap:12px}footer a{display:inline-flex;align-items:center;min-height:44px}
+.st1{padding:36px 20px}.st1 img{height:clamp(300px,88vw,360px)}.od .st1 img{height:260px}.od{gap:32px}
+/* 마인드맵: 파우치를 왼쪽에 크게 두고 선은 모두 오른쪽으로 */
+.map{grid-template-columns:clamp(112px,35vw,150px) 1fr;grid-template-rows:repeat(4,auto);row-gap:22px;margin-top:40px}
+.map img{grid-area:1/1/5/2;width:calc(100% + 12px);margin-left:-12px;align-self:start}
+.pt.l,.pt.r,.pt.l+.pt.l,.pt.r+.pt.r{grid-column:2;grid-row:auto;margin:0;padding:0 0 0 38px;text-align:left}
+.pt b{font-size:20px;line-height:30px}.pt p{font-size:16px;line-height:1.55;margin-top:2px}
+.pt.l::before,.pt.r::before{left:-4px;right:auto;width:34px}.pt.l::after,.pt.r::after{left:-9px;right:auto}
+.num b+span{text-wrap:balance}
+.nx{align-items:stretch;flex-direction:column;text-align:center;margin-top:44px;gap:18px}
+}
+@media(max-width:350px){.map{row-gap:16px}.map img{width:calc(100% + 18px);margin-left:-18px}.pt.l,.pt.r,.pt.l+.pt.l,.pt.r+.pt.r{padding-left:34px}.pt b{font-size:17px;letter-spacing:-.04em}.pt p{font-size:15px;line-height:1.45}}
